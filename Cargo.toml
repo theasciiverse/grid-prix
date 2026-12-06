@@ -1,0 +1,28 @@
+[package]
+name = "grid-prix"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Vector racing on graph paper for 1 to 6 drivers: hot-seat, computer drivers and LAN play"
+license = "MIT"
+publish = false
+
+[dependencies]
+ratatui = "0.30"
+log = "0.4"
+env_logger = "0.11"
+rodio = { version = "0.22", default-features = false, features = ["playback"] }
+serde = { version = "1", features = ["derive"] }
+postcard = { version = "1", features = ["alloc"] }
+data-encoding = "2"
+iroh = "1.4"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync", "io-util"] }
+socket2 = { version = "0.6", features = ["all"] }
+gilrs = { version = "0.11", optional = true, default-features = false, features = ["xinput"] }
+
+[features]
+default = ["gamepad"]
+gamepad = ["dep:gilrs"]
+
+[profile.release]
+debug = 1
