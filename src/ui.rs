@@ -344,8 +344,10 @@ fn draw_race(f: &mut Frame, app: &mut App, area: Rect) {
             String::new()
         } else if app.my_turn() {
             format!("{}: your move. Keypad 1-9 or QWE/ASD/ZXC, arrows and Enter, or click.", c.name)
+        } else if app.hosting() || matches!(app.role, Role::Local) {
+            if matches!(app.seats.get(race.turn), Some(Kind::Computer(_))) { format!("{} is thinking...", c.name) } else { format!("Waiting for {}...", c.name) }
         } else {
-            format!("{} is thinking...", c.name)
+            format!("Waiting for {}...", c.name)
         }
     } else {
         app.msg.clone()

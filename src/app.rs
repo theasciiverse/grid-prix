@@ -195,7 +195,7 @@ impl App {
                 }
             }
         }
-        let random_seed = settings.get("seed").and_then(|s| s.parse().ok()).unwrap_or(seed % 100_000);
+        let random_seed = if start == Start::Demo { seed % 100_000 } else { settings.get("seed").and_then(|s| s.parse().ok()).unwrap_or(seed % 100_000) };
         picks.push(Pick::Random(random_seed));
         let want = settings.get("track").unwrap_or("coffee-ring").to_string();
         let pick = picks.iter().position(|p| match p {

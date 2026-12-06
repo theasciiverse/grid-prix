@@ -1,0 +1,44 @@
+schema_version = 1
+id = "grid-prix"
+kind = "game"
+title = "Grid Prix"
+description = "Racing on graph paper, one square at a time! Nudge your speed by a square each turn, brake before the bend or spin out, and beat up to five friends or computer drivers to the flag, at one keyboard or over the network."
+year = 2026
+new = true
+license = "MIT"
+repo = "theasciiverse/grid-prix"
+provenance = "Asciiverse made Grid Prix in Rust in 2026, after Racetrack, the pencil-and-paper race played on squared paper for generations and shown to the world by Martin Gardner in Scientific American in 1973."
+topics = ["racing", "turn-based", "hot-seat", "multiplayer", "lan", "computer opponents", "track editor", "gamepad"]
+genre = "racing"
+
+[developer]
+name = "Asciiverse"
+url = "https://asciiverse.sh"
+
+# settings, best times, your tracks and the session log go to
+# $XDG_STATE_HOME/grid-prix
+[exec]
+game = "grid-prix"
+args = []
+
+[min_terminal]
+cols = 80
+rows = 24
+
+[requires]
+utf8 = true
+color = "truecolor"
+mouse = true
+gamepad = true
+glyphs = ["braille"]
+
+system_deps = ["libasound2", "libudev1"]
+
+# 100x30, asciiverse/record-preview.sh: six computer drivers on Margin Run:
+# the whole track until about 16 s (the still), then close up to the flag
+[media]
+cast = "asciiverse/grid-prix.cast"
+thumbnail_at = 8.0
+
+[release]
+source = "github"

@@ -37,6 +37,7 @@ In the game, H shows how to race.
   --join TICKET     join a host by its invite ticket (works across the internet)
   --track FILE      race on a track from a text file (see the README)
   --check FILE      check a track file and say what is wrong with it
+  --seed N          start the random track and the demo from seed N
   --mute            no sound
   --version
 
@@ -62,6 +63,7 @@ struct Args {
     mute: bool,
     ticket: Option<String>,
     track: Option<track::Track>,
+    seed: Option<u64>,
 }
 
 fn load_track(path: &str) -> Result<track::Track, String> {
@@ -72,7 +74,7 @@ fn load_track(path: &str) -> Result<track::Track, String> {
 
 fn parse_args() -> Result<Option<Args>, String> {
     let args: Vec<String> = std::env::args().skip(1).collect();
-    let mut a = Args { start: Start::Title, mute: false, ticket: None, track: None };
+    let mut a = Args { start: Start::Title, mute: false, ticket: None, track: None, seed: None };
     let mut i = 0;
     while i < args.len() {
         match args[i].as_str() {
@@ -97,6 +99,11 @@ fn parse_args() -> Result<Option<Args>, String> {
                 }
                 None => a.start = Start::Browse,
             },
+            "--seed" => {
+                let v = args.get(i + 1).ok_or("--seed needs a number")?;
+                a.seed = Some(v.parse().map_err(|_| format!("--seed {v}: not a number"))?);
+                i += 1;
+            }
             "--track" => {
                 let p = args.get(i + 1).ok_or("--track needs a file")?;
                 a.track = Some(load_track(p)?);
@@ -130,7 +137,7 @@ fn main() -> ExitCode {
     // open audio before the alternate screen, so any ALSA chatter lands above it
     let audio = audio::Audio::new(args.mute);
     log::info!("audio available {} muted {}", audio.available(), audio.muted);
-    let seed = SystemTime::now().duration_since(SystemTime::UNIX_EPOCH).map(|d| d.as_nanos() as u64).unwrap_or(1);
+    let seed = args.seed.unwrap_or_else(|| SystemTime::now().duration_since(SystemTime::UNIX_EPOCH).map(|d| d.as_nanos() as u64).unwrap_or(1));
     let mut input = input::Input::new();
     input.open_pad();
     let mut app = if let Some(t) = args.track {
